@@ -1,0 +1,558 @@
+@extends('user.layout')
+@section('content')
+   
+<div class="pt-7 h-full">
+                          <!-- Become Dealer Section for Agents -->
+                          <div class="mb-8">
+                            <div class="p-6 rounded-2xl shadow-lg bg-primary-variant">
+                              <div class="flex flex-col items-center text-center text-white">
+                                <div class="mb-4">
+                                  <i class="text-4xl text-white ri-user-star-line"></i>
+                                </div>
+                                <h3 class="mb-2 text-xl font-bold">Ready to Upgrade?</h3>
+                                <p class="mb-4 text-white">Upgrade to Agent role to unlock additional features and benefits.</p>
+                                <div wire:snapshot="{&quot;data&quot;:{&quot;showModal&quot;:false,&quot;isProcessing&quot;:false,&quot;registrationFee&quot;:[null,{&quot;class&quot;:&quot;App\\Models\\Fee&quot;,&quot;key&quot;:2,&quot;s&quot;:&quot;mdl&quot;}],&quot;userBalance&quot;:0,&quot;insufficientBalance&quot;:false,&quot;pendingPayment&quot;:null,&quot;attemptsRemaining&quot;:5,&quot;ipAttemptsRemaining&quot;:5,&quot;lockoutTime&quot;:0,&quot;ipLockoutTime&quot;:0,&quot;emailLockoutTime&quot;:0},&quot;memo&quot;:{&quot;id&quot;:&quot;mZDmNqgrPNk7EI7iZEPS&quot;,&quot;name&quot;:&quot;include.become-dealer&quot;,&quot;path&quot;:&quot;dashboard&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;children&quot;:[],&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;en&quot;},&quot;checksum&quot;:&quot;15ca9b3a9d24519fcaa5b64b57720a67813a401256470e48ab30b49d22168b57&quot;}" wire:effects="[]" wire:id="mZDmNqgrPNk7EI7iZEPS">
+                                  <button wire:click="showBecomeDealerModal" class="px-6 py-3 font-semibold text-white rounded-xl border shadow-lg backdrop-blur-sm transition-all duration-300 bg-white/20 hover:bg-white/30 border-white/30 ">
+                                    <i class="mr-2 ri-user-star-line"></i> Become an Agent
+                                  </button>
+                                  <!-- Modal -->
+                                  <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <!-- Load Wallet Notice -->
+                          <div class="mb-6">
+                            <div class="overflow-hidden relative p-6 bg-gradient-to-br rounded-2xl border-2 shadow-lg transition-all duration-300 from-primary via-primary to-primary/90 border-primary-variant/20 hover:shadow-xl">
+                              <!-- Decorative Background Elements -->
+                              <div class="absolute top-0 right-0 -mt-10 -mr-10 w-32 h-32 rounded-full bg-primary-variant/10"></div>
+                              <div class="absolute bottom-0 left-0 -mb-10 -ml-10 w-24 h-24 rounded-full bg-primary-variant/10"></div>
+                              <div class="flex relative flex-col gap-4 justify-between items-center md:flex-row">
+                                <!-- Icon and Message -->
+                                <div class="flex gap-4 items-center">
+                                  <div class="flex flex-shrink-0 justify-center items-center w-14 h-14 rounded-xl backdrop-blur-sm bg-primary-variant/20 animate-bounce-slow">
+                                    <i class="text-3xl text-primary-variant ri-wallet-3-line"></i>
+                                  </div>
+                                  <div>
+                                    <h3 class="mb-1 text-xl font-black text-white">Your Balance is GH₵0.00</h3>
+                                    <p class="text-sm font-semibold text-white">Load more to start purchasing data packages</p>
+                                  </div>
+                                </div>
+                                <div class="flex flex-col justify-center items-center space-y-2 md:space-y-0 md:flex-row md:space-x-2">
+                                  <!-- Action Button -->
+                                  <a href="https://godlydatagh.com/load-wallet" class="inline-flex flex-shrink-0 items-center px-6 py-3 text-base font-bold rounded-xl shadow-lg transition-all duration-300 transform bg-primary-variant text-white hover:scale-105 hover:shadow-2xl hover:-translate-y-1 active:scale-95">
+                                    <i class="mr-2 text-lg ri-add-circle-line"></i> Load Wallet Now
+                                  </a>
+                                  <a href="https://godlydatagh.com/claim-topup" class="inline-flex flex-shrink-0 items-center px-6 py-3 text-base font-bold rounded-xl shadow-lg transition-all duration-300 transform bg-primary-variant text-white hover:scale-105 hover:shadow-2xl hover:-translate-y-1 active:scale-95">
+                                    <i class="mr-2 text-lg ri-add-circle-line"></i> Claim Top Up
+                                  </a>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <!-- Statistics Cards -->
+                          <div wire:snapshot="{&quot;data&quot;:{&quot;todaysData&quot;:0,&quot;totalPaidToday&quot;:0,&quot;todaysOrders&quot;:0,&quot;balances&quot;:&quot;50889.530000001&quot;,&quot;wallet_balance&quot;:0,&quot;orderStats&quot;:[{&quot;total_orders&quot;:0,&quot;pending_count&quot;:0,&quot;pending_amount&quot;:0,&quot;pending_capacity&quot;:0,&quot;processing_count&quot;:0,&quot;processing_amount&quot;:0,&quot;processing_capacity&quot;:0,&quot;completed_count&quot;:0,&quot;completed_amount&quot;:0,&quot;completed_capacity&quot;:0,&quot;canceled_count&quot;:0,&quot;canceled_amount&quot;:0,&quot;canceled_capacity&quot;:0,&quot;total_paid&quot;:0,&quot;total_capacity&quot;:0},{&quot;s&quot;:&quot;std&quot;}]},&quot;memo&quot;:{&quot;id&quot;:&quot;X28iJEFlnwIZ82RTG4tX&quot;,&quot;name&quot;:&quot;dashboard.include.order-statistics&quot;,&quot;path&quot;:&quot;dashboard&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;children&quot;:[],&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;en&quot;},&quot;checksum&quot;:&quot;349d6074f6a231ba875405e367e4ba8c2e7ae257e693dc6d277c2e9861f748d0&quot;}" wire:effects="[]" wire:id="X28iJEFlnwIZ82RTG4tX">
+                            <!-- Stats Overview Cards -->
+                            <div class="grid grid-cols-2 gap-3 mb-6 md:grid-cols-2 lg:grid-cols-4">
+                              <div class="p-6 rounded-xl bg-primary-variant">
+                                <div class="flex justify-between items-center">
+                                  <div>
+                                    <p class="text-xs font-semibold text-white md:text-sm">Wallet Balance</p>
+                                    <h3 class="mt-1 text-lg font-bold text-white md:text-2xl">GH₵ 0.00 </h3>
+                                  </div>
+                                  <div class="hidden p-3 rounded-lg bg-primary md:block">
+                                    <i class="text-2xl text-primary-variant ri-wallet-fill"></i>
+                                  </div>
+                                </div>
+                              </div>
+                              <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                              <div class="p-6 rounded-xl bg-primary-variant">
+                                <div class="flex justify-between items-center">
+                                  <div>
+                                    <p class="text-xs font-semibold text-white md:text-sm">Orders Today</p>
+                                    <h3 class="mt-1 text-lg font-bold text-white md:text-2xl"> 0</h3>
+                                  </div>
+                                  <div class="hidden p-3 rounded-lg bg-primary md:block">
+                                    <i class="text-2xl text-primary-variant ri-shopping-cart-fill"></i>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="p-6 rounded-xl bg-primary-variant">
+                                <div class="flex justify-between items-center">
+                                  <div>
+                                    <p class="text-xs font-semibold text-white md:text-sm">Amount Today</p>
+                                    <h3 class="mt-1 text-lg font-bold text-white md:text-2xl">GH₵ 0.00</h3>
+                                  </div>
+                                  <div class="hidden p-3 rounded-lg bg-primary md:block">
+                                    <i class="text-2xl text-primary-variant ri-money-dollar-circle-fill"></i>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="p-6 rounded-xl bg-primary-variant">
+                                <div class="flex justify-between items-center">
+                                  <div>
+                                    <p class="text-xs font-semibold text-white md:text-sm">Bundle Today</p>
+                                    <h3 class="mt-1 text-lg font-bold text-white md:text-2xl">0 GB</h3>
+                                  </div>
+                                  <div class="hidden p-3 rounded-lg bg-primary md:block">
+                                    <i class="text-2xl text-primary-variant ri-database-2-fill"></i>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <!-- Order Status Cards -->
+                            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
+                          </div>
+                          <!-- Data Packages Section -->
+                          <div class="mb-6">
+                            <div class="p-6 rounded-2xl bg-white shadow-lg border border-gray-200">
+                              <h2 class="text-xl font-bold text-gray-800 mb-2">Data Packages</h2>
+                              <p class="text-gray-600 mb-6">Select a network and choose your preferred data bundle.</p>
+                              
+                              <div>
+                                <!-- Network Selection Buttons - 4 buttons now -->
+                                <div class="grid grid-cols-2 gap-4 mb-8 md:grid-cols-4">
+                                  <!-- MTN Button -->
+                                  <button 
+                                    @click="selectedNetwork = 'mtn'"
+                                    :class="selectedNetwork === 'mtn' ? 'border-yellow-500 bg-yellow-50 shadow-lg' : 'border-gray-300 hover:border-yellow-500'"
+                                    class="flex flex-col items-center p-4 rounded-xl border transition-all duration-200"
+                                  >
+                                    <i class="ri-signal-tower-line text-4xl text-yellow-600 mb-2"></i>
+                                    <span class="font-semibold text-gray-800">MTN</span>
+                                  </button>
+                                  
+                                  <!-- Telecel Button -->
+                                  <button 
+                                    @click="selectedNetwork = 'telecel'"
+                                    :class="selectedNetwork === 'telecel' ? 'border-red-500 bg-red-50 shadow-lg' : 'border-gray-300 hover:border-red-500'"
+                                    class="flex flex-col items-center p-4 rounded-xl border transition-all duration-200"
+                                  >
+                                    <i class="ri-signal-tower-line text-4xl text-red-600 mb-2"></i>
+                                    <span class="font-semibold text-gray-800">Telecel</span>
+                                  </button>
+                                  
+                                  <!-- Airtel BigTime Button -->
+                                  <button 
+                                    @click="selectedNetwork = 'airtel-bigtime'"
+                                    :class="selectedNetwork === 'airtel-bigtime' ? 'border-blue-500 bg-blue-50 shadow-lg' : 'border-gray-300 hover:border-blue-500'"
+                                    class="flex flex-col items-center p-4 rounded-xl border transition-all duration-200"
+                                  >
+                                    <i class="ri-signal-tower-line text-4xl text-blue-600 mb-2"></i>
+                                    <span class="font-semibold text-gray-800">Airtel BigTime</span>
+                                  </button>
+                                  
+                                  <!-- Airtel iShare Button -->
+                                  <button 
+                                    @click="selectedNetwork = 'airtel-ishare'"
+                                    :class="selectedNetwork === 'airtel-ishare' ? 'border-purple-500 bg-purple-50 shadow-lg' : 'border-gray-300 hover:border-purple-500'"
+                                    class="flex flex-col items-center p-4 rounded-xl border transition-all duration-200"
+                                  >
+                                    <i class="ri-share-line text-4xl text-purple-600 mb-2"></i>
+                                    <span class="font-semibold text-gray-800">Airtel iShare</span>
+                                  </button>
+                                </div>
+                                
+                                <!-- Network Indicator -->
+                                <div 
+                                  class="mb-6 p-4 rounded-lg text-center font-bold text-lg uppercase"
+                                  :class="{
+                                    'bg-yellow-100 text-yellow-800': selectedNetwork === 'mtn',
+                                    'bg-red-100 text-red-800': selectedNetwork === 'telecel',
+                                    'bg-blue-100 text-blue-800': selectedNetwork === 'airtel-bigtime',
+                                    'bg-purple-100 text-purple-800': selectedNetwork === 'airtel-ishare'
+                                  }"
+                                >
+                                  <span x-text="networkName"></span> DATA BUNDLES
+                                </div>
+                                
+                                <!-- Bundles Grid -->
+                                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                                  <template x-for="bundle in currentBundles" :key="bundle.id">
+                                    <div 
+                                      class="rounded-xl border p-5 transition-all duration-300 hover:shadow-lg cursor-pointer"
+                                      :class="[bgColor, borderColor]"
+                                      @click="openBundleModal(bundle)"
+                                    >
+                                      <!-- Bundle Size -->
+                                      <div class="mb-4">
+                                        <h3 class="text-2xl font-bold text-gray-800" x-text="bundle.size"></h3>
+                                      </div>
+                                      
+                                      <!-- Horizontal Line -->
+                                      <div class="h-px bg-gray-300 mb-4"></div>
+                                      
+                                      <!-- Price -->
+                                      <div class="mb-4">
+                                        <p class="text-3xl font-bold" 
+                                          :class="textColor"
+                                          x-text="bundle.price"
+                                        ></p>
+                                      </div>
+                                      
+                                      <!-- Delivery Time -->
+                                      <div class="mb-6">
+                                        <p class="text-sm text-gray-600 flex items-center">
+                                          <i class="ri-time-line mr-2"></i>
+                                          <span x-text="'Delivered in ' + bundle.delivery"></span>
+                                        </p>
+                                      </div>
+                                      
+                                      <!-- Buy Now Button -->
+                                      <button 
+                                        class="w-full py-3 rounded-lg font-semibold text-white transition-all duration-300 hover:opacity-90 hover:scale-[1.02]"
+                                        :class="buttonColor"
+                                      >
+                                        <i class="ri-shopping-cart-2-line mr-2"></i>
+                                        BUY NOW
+                                      </button>
+                                    </div>
+                                  </template>
+                                </div>
+                                
+                                <!-- No Bundles Message -->
+                                <div 
+                                  x-show="currentBundles.length === 0" 
+                                  class="text-center py-10 text-gray-500"
+                                >
+                                  <i class="ri-inbox-line text-5xl mb-4"></i>
+                                  <p class="text-lg">No bundles available for this network</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                    <script>
+document.addEventListener('alpine:init', () => {
+    Alpine.data('packagesApp', () => ({
+        openSidebar: window.innerWidth >= 768,
+        showBundleModal: false,
+        selectedBundle: null,
+        selectedNetworkName: '',
+        recipientNumber: '',
+        isLoading: false,
+        
+        // Network packages (will be loaded from API)
+        mtnBundles: [],
+        telecelBundles: [],
+        airtelBigtimeBundles: [],
+        airtelIshareBundles: [],
+        
+        // Current selection
+        selectedNetwork: 'mtn',
+       
+        // Initialize and load packages
+        init() {
+            this.loadPackages();
+            this.checkUrlNetwork(); // Check for URL parameters
+            this.startAutoRefresh(); // Start auto-refresh if needed
+        },
+        // Load packages from API
+        async loadPackages() {
+            try {
+                // Load MTN packages
+                const mtnResponse = await fetch('/api/data-packages/mtn');
+                const mtnData = await mtnResponse.json();
+                this.mtnBundles = this.formatPackages(mtnData.data);
+                
+                // Load Telecel packages
+                const telecelResponse = await fetch('/api/data-packages/telecel');
+                const telecelData = await telecelResponse.json();
+                this.telecelBundles = this.formatPackages(telecelData.data);
+                
+                // Load Airtel BigTime packages
+                const airtelBigtimeResponse = await fetch('/api/data-packages/airtel/bigtime');
+                const airtelBigtimeData = await airtelBigtimeResponse.json();
+                this.airtelBigtimeBundles = this.formatPackages(airtelBigtimeData.data);
+                
+                // Load Airtel iShare packages
+                const airtelIshareResponse = await fetch('/api/data-packages/airtel/ishare');
+                const airtelIshareData = await airtelIshareResponse.json();
+                this.airtelIshareBundles = this.formatPackages(airtelIshareData.data);
+                
+            } catch (error) {
+                console.error('Error loading packages:', error);
+                // Fallback to default packages if API fails
+                this.setDefaultPackages();
+            }
+        },
+        
+        // Format packages from API response
+        formatPackages(packages) {
+        return packages.map(pkg => ({
+        id: `db_${pkg.id}`, // Prefix to identify database packages
+        db_id: pkg.id, // Keep the actual database ID
+        size: pkg.size,
+        price: `₵ ${parseFloat(pkg.price).toFixed(2)}`,
+        delivery: pkg.delivery_time,
+        name: pkg.name,
+        description: pkg.description
+    }));
+},
+        
+        // Default packages (fallback)
+        setDefaultPackages() {
+            this.mtnBundles = [
+                { size: '1 GB', price: '₵ 4.5', delivery: '5-30 minutes', id: 'mtn1' },
+                { size: '2 GB', price: '₵ 9.0', delivery: '5-30 minutes', id: 'mtn2' },
+                { size: '3 GB', price: '₵ 13.50', delivery: '5-30 minutes', id: 'mtn3' },
+                { size: '4 GB', price: '₵ 17.50', delivery: '5-30 minutes', id: 'mtn4' },
+                { size: '5 GB', price: '₵ 22.5', delivery: '5-30 minutes', id: 'mtn5' },
+                { size: '6 GB', price: '₵ 27.0', delivery: '5-30 minutes', id: 'mtn6' },
+                { size: '8 GB', price: '₵ 35.0', delivery: '5-30 minutes', id: 'mtn7' },
+                { size: '10 GB', price: '₵ 42.0', delivery: '5-30 minutes', id: 'mtn8' },
+                { size: '15 GB', price: '₵ 63.0', delivery: '5-30 minutes', id: 'mtn9' },
+                { size: '20 GB', price: '₵ 82.0', delivery: '5-30 minutes', id: 'mtn10' },
+                { size: '25 GB', price: '₵ 100', delivery: '5-30 minutes', id: 'mtn11' },
+                { size: '30 GB', price: '₵ 120', delivery: '5-30 minutes', id: 'mtn12' },
+                { size: '40 GB', price: '₵ 157', delivery: '5-30 minutes', id: 'mtn13' },
+                { size: '50 GB', price: '₵ 196', delivery: '5-30 minutes', id: 'mtn14' }
+            ];
+            
+            this.telecelBundles = [
+                { size: '5 GB', price: '₵ 21', delivery: '5-30 minutes', id: 'tel1' },
+                { size: '10 GB', price: '₵ 40', delivery: '5-30 minutes', id: 'tel2' },
+                { size: '15 GB', price: '₵ 60', delivery: '5-30 minutes', id: 'tel3' },
+                { size: '20 GB', price: '₵ 78', delivery: '5-30 minutes', id: 'tel4' },
+                { size: '30 GB', price: '₵ 112', delivery: '5-30 minutes', id: 'tel5' },
+                { size: '40 GB', price: '₵ 147', delivery: '5-30 minutes', id: 'tel6' },
+                { size: '50 GB', price: '₵ 182', delivery: '5-30 minutes', id: 'tel7' }
+            ];
+            
+            this.airtelBigtimeBundles = [
+                { size: '20 GB', price: '₵ 58', delivery: '5-30 minutes', id: 'airbt1' },
+                { size: '30 GB', price: '₵ 75', delivery: '5-30 minutes', id: 'airbt2' },
+                { size: '40 GB', price: '₵ 90', delivery: '5-30 minutes', id: 'airbt3' },
+                { size: '50 GB', price: '₵ 100', delivery: '5-30 minutes', id: 'airbt4' },
+                { size: '60 GB', price: '₵ 120', delivery: '5-30 minutes', id: 'airbt5' },
+                { size: '80 GB', price: '₵ 140', delivery: '5-30 minutes', id: 'airbt6' },
+                { size: '100 GB', price: '₵ 170', delivery: '5-30 minutes', id: 'airbt7' },
+                { size: '200 GB', price: '₵ 200', delivery: '5-30 minutes', id: 'airbt8' }
+            ];
+            
+            this.airtelIshareBundles = [
+                { size: '2 GB', price: '₵ 8.0', delivery: '5-30 minutes', id: 'airis1' },
+                { size: '3 GB', price: '₵ 12.0', delivery: '5-30 minutes', id: 'airis2' },
+                { size: '4 GB', price: '₵ 16.10', delivery: '5-30 minutes', id: 'airis3' },
+                { size: '5 GB', price: '₵ 21.0', delivery: '5-30 minutes', id: 'airis4' },
+                { size: '6 GB', price: '₵ 25.0', delivery: '5-30 minutes', id: 'airis5' },
+                { size: '7 GB', price: '₵ 28.0', delivery: '5-30 minutes', id: 'airis6' },
+                { size: '8 GB', price: '₵ 32', delivery: '5-30 minutes', id: 'airis7' },
+                { size: '9 GB', price: '₵ 36', delivery: '5-30 minutes', id: 'airis8' },
+                { size: '10 GB', price: '₵ 38.50', delivery: '5-30 minutes', id: 'airis9' }
+            ];
+        },
+       
+        // Computed properties
+        get currentBundles() {
+            if (this.selectedNetwork === 'mtn') return this.mtnBundles;
+            if (this.selectedNetwork === 'telecel') return this.telecelBundles;
+            if (this.selectedNetwork === 'airtel-bigtime') return this.airtelBigtimeBundles;
+            if (this.selectedNetwork === 'airtel-ishare') return this.airtelIshareBundles;
+            return [];
+        },
+        
+        get bgColor() {
+            if (this.selectedNetwork === 'mtn') return 'bg-yellow-50';
+            if (this.selectedNetwork === 'telecel') return 'bg-red-50';
+            if (this.selectedNetwork === 'airtel-bigtime') return 'bg-blue-50';
+            if (this.selectedNetwork === 'airtel-ishare') return 'bg-purple-50';
+            return '';
+        },
+        
+        get borderColor() {
+            if (this.selectedNetwork === 'mtn') return 'border-yellow-200';
+            if (this.selectedNetwork === 'telecel') return 'border-red-200';
+            if (this.selectedNetwork === 'airtel-bigtime') return 'border-blue-200';
+            if (this.selectedNetwork === 'airtel-ishare') return 'border-purple-200';
+            return '';
+        },
+        
+        get buttonColor() {
+            if (this.selectedNetwork === 'mtn') return 'bg-yellow-600 hover:bg-yellow-700';
+            if (this.selectedNetwork === 'telecel') return 'bg-red-600 hover:bg-red-700';
+            if (this.selectedNetwork === 'airtel-bigtime') return 'bg-blue-600 hover:bg-blue-700';
+            if (this.selectedNetwork === 'airtel-ishare') return 'bg-purple-600 hover:bg-purple-700';
+            return '';
+        },
+        
+        get textColor() {
+            if (this.selectedNetwork === 'mtn') return 'text-yellow-700';
+            if (this.selectedNetwork === 'telecel') return 'text-red-700';
+            if (this.selectedNetwork === 'airtel-bigtime') return 'text-blue-700';
+            if (this.selectedNetwork === 'airtel-ishare') return 'text-purple-700';
+            return '';
+        },
+        
+        get networkName() {
+            if (this.selectedNetwork === 'mtn') return 'MTN';
+            if (this.selectedNetwork === 'telecel') return 'TELECEL';
+            if (this.selectedNetwork === 'airtel-bigtime') return 'AIRTEL BIGTIME';
+            if (this.selectedNetwork === 'airtel-ishare') return 'AIRTEL iSHARE';
+            return '';
+        },
+        
+        get modalBgColor() {
+            if (this.selectedNetwork === 'mtn') return 'bg-yellow-50';
+            if (this.selectedNetwork === 'telecel') return 'bg-red-50';
+            if (this.selectedNetwork === 'airtel-bigtime') return 'bg-blue-50';
+            if (this.selectedNetwork === 'airtel-ishare') return 'bg-purple-50';
+            return '';
+        },
+        
+        get modalBorderColor() {
+            if (this.selectedNetwork === 'mtn') return 'border-yellow-300';
+            if (this.selectedNetwork === 'telecel') return 'border-red-300';
+            if (this.selectedNetwork === 'airtel-bigtime') return 'border-blue-300';
+            if (this.selectedNetwork === 'airtel-ishare') return 'border-purple-300';
+            return '';
+        },
+        
+        get modalHeaderBgColor() {
+            if (this.selectedNetwork === 'mtn') return 'bg-yellow-100';
+            if (this.selectedNetwork === 'telecel') return 'bg-red-100';
+            if (this.selectedNetwork === 'airtel-bigtime') return 'bg-blue-100';
+            if (this.selectedNetwork === 'airtel-ishare') return 'bg-purple-100';
+            return '';
+        },
+        
+        get modalHeaderTextColor() {
+            if (this.selectedNetwork === 'mtn') return 'text-yellow-800';
+            if (this.selectedNetwork === 'telecel') return 'text-red-800';
+            if (this.selectedNetwork === 'airtel-bigtime') return 'text-blue-800';
+            if (this.selectedNetwork === 'airtel-ishare') return 'text-purple-800';
+            return '';
+        },
+        
+        get modalButtonColor() {
+            if (this.selectedNetwork === 'mtn') return 'bg-yellow-600 hover:bg-yellow-700';
+            if (this.selectedNetwork === 'telecel') return 'bg-red-600 hover:bg-red-700';
+            if (this.selectedNetwork === 'airtel-bigtime') return 'bg-blue-600 hover:bg-blue-700';
+            if (this.selectedNetwork === 'airtel-ishare') return 'bg-purple-600 hover:bg-purple-700';
+            return '';
+        },
+       
+        // Methods
+        openBundleModal(bundle) {
+            this.selectedBundle = bundle;
+            this.selectedNetworkName = this.networkName;
+            this.showBundleModal = true;
+            this.recipientNumber = '';
+        },
+        
+        closeBundleModal() {
+            this.showBundleModal = false;
+            this.selectedBundle = null;
+            this.recipientNumber = '';
+            this.isLoading = false;
+        },
+       
+        submitBundleOrder() {
+            if (!this.recipientNumber.trim()) {
+                alert('Please enter a recipient phone number');
+                return;
+            }
+           
+            // Validate Ghana phone number format
+            const phoneRegex = /^(0[235][0-9]{8})$/;
+            if (!phoneRegex.test(this.recipientNumber)) {
+                alert('Please enter a valid Ghana phone number (e.g., 0241234567)');
+                return;
+            }
+           
+            this.isLoading = true;
+           
+            // Parse price (remove non-numeric except decimal)
+            const priceValue = parseFloat(this.selectedBundle.price.replace(/[^0-9.]/g, ''));
+            
+            // Get the actual database ID if available
+            const packageId = this.selectedBundle.id || this.selectedBundle.db_id;
+           
+            // Real API call to create order and update cart
+            fetch('/orders', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                },
+                body: JSON.stringify({
+                    package_id: packageId,
+                    network: this.selectedNetwork,
+                    size: this.selectedBundle.size,
+                    price: priceValue,
+                    recipient_number: this.recipientNumber,
+                    package_name: this.selectedBundle.name
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Show success message
+                    if (typeof flasher !== 'undefined') {
+                        flasher.success(data.message);
+                    } else {
+                        alert(data.message);
+                    }
+                    
+                    // Update cart badge
+                    const cartBadge = document.querySelector('.cart-badge');
+                    if (cartBadge) {
+                        cartBadge.textContent = data.cart_count;
+                        cartBadge.classList.remove('hidden');
+                    }
+                    
+                    // Update mobile cart badge
+                    const mobileCartBadge = document.querySelector('.cart-badge-mobile');
+                    if (mobileCartBadge) {
+                        mobileCartBadge.textContent = data.cart_count;
+                        mobileCartBadge.classList.remove('hidden');
+                    }
+                    
+                    this.closeBundleModal();
+                    
+                    // Redirect to cart page if needed
+                    if (data.redirect_to_cart) {
+                        setTimeout(() => {
+                            window.location.href = '/cart';
+                        }, 1000);
+                    }
+                } else {
+                    alert(data.message || 'An error occurred. Please try again.');
+                }
+                this.isLoading = false;
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred while processing your order. Please try again.');
+                this.isLoading = false;
+            });
+        },
+        
+        formatPhoneNumber(event) {
+            let value = event.target.value.replace(/\D/g, '');
+            if (value.length > 10) value = value.substring(0, 10);
+            this.recipientNumber = value;
+        },
+        
+        // Optional: Auto-select network from URL parameter
+        checkUrlNetwork() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const network = urlParams.get('network');
+            if (network && ['mtn', 'telecel', 'airtel-bigtime', 'airtel-ishare'].includes(network)) {
+                this.selectedNetwork = network;
+            }
+        },
+        
+        // Optional: Refresh packages periodically
+        startAutoRefresh() {
+            // Refresh packages every 5 minutes
+            setInterval(() => {
+                this.loadPackages();
+            }, 5 * 60 * 1000);
+        }
+    }));
+});
+</script>
+
+@endsection
