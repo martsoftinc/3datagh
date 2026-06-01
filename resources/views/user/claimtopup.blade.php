@@ -303,7 +303,7 @@
                     <tr class="border-b border-gray-200">
                         <th class="text-left py-3 px-4 text-sm font-medium text-gray-600">Date</th>
                         <th class="text-left py-3 px-4 text-sm font-medium text-gray-600">Transaction ID</th>
-                        <th class="text-left py-3 px-4 text-sm font-medium text-gray-600">Amount</th>
+                        <!-- <th class="text-left py-3 px-4 text-sm font-medium text-gray-600">Amount</th> -->
                         <th class="text-left py-3 px-4 text-sm font-medium text-gray-600">Status</th>
                     </tr>
                 </thead>
@@ -314,11 +314,12 @@
                             {{ $claim->created_at->format('M d, Y H:i') }}
                         </td>
                         <td class="py-3 px-4 text-sm text-gray-700 font-mono">
-                            {{ substr($claim->transaction_id, 0, 8) }}...
+                            {{ $claim->transaction_id}}
                         </td>
+                        <!--
                         <td class="py-3 px-4 text-sm font-medium text-green-600">
                             +₵{{ number_format($claim->amount, 2) }}
-                        </td>
+                        </td>-->
                         <td class="py-3 px-4">
                             <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium 
                                 {{ $claim->status === 'completed' ? 'bg-green-100 text-green-800' : 

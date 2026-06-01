@@ -102,6 +102,9 @@ Route::delete('orders/{id}', [AdminOrdersController::class, 'destroy'])->name('a
 
 });
 
+Route::patch('/admin/orders/bulk-update', [AdminOrdersController::class, 'bulkUpdate'])
+    ->name('admin.orders.bulkUpdate');
+
 Route::get('/admin/transactions', [TransactionController::class, 'transactions'])->name('admin.transactions');
 Route::get('/admin/transactions/{id}', [TransactionController::class, 'showTransaction'])->name('admin.transactions.show');
 Route::get('/admin/transactions/{id}/receipt', [TransactionController::class, 'receipt'])->name('admin.transactions.receipt');

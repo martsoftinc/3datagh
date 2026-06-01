@@ -204,4 +204,28 @@ public function store(Request $request)
         ->with('success', 'Order created successfully!');
 }
 
+public function bulkUpdate(Request $request)
+{
+    $request->validate([
+        'order_ids'   => 'required|array|min:1',
+        'order_ids.*' => 'integer|exists:orders,id',
+        'status'      => 'required|in:pending,processing,completed,failed,cancelled',
+    ]);
+
+    $data = ['status' => $request->status];
+
+    if ($request->status === 'completed') {
+        $data['completed_at'] = now();
+    }
+
+    DB::table('orders')
+        ->whereIn('id', $request->order_ids)
+        ->update($data);
+
+    $count = count($request->order_ids);
+
+    return redirect()->route('admin.orders.index')
+        ->with('success', "{$count} order(s) updated to \"{$request->status}\" successfully.");
+}
+
 }

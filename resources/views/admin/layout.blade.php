@@ -175,11 +175,11 @@
                     <a href="/admin/orders" class="flex items-center p-3 rounded-lg hover:bg-gray-800 transition">
                         <i class="fas fa-shopping-cart mr-3"></i>
                         <span>Orders</span>
-                    </a><!--
+                    </a>
                     <a href="{{ route('admin.topup-claims') }}" class="flex items-center p-3 rounded-lg hover:bg-gray-800 transition">
                         <i class="fas fa-credit-card mr-3"></i>
                         <span>Topup Claims</span>
-                    </a> -->
+                    </a> 
                     <a href="/admin/transactions" class="flex items-center p-3 rounded-lg hover:bg-gray-800 transition">
                         <i class="fas fa-exchange-alt mr-3"></i>
                         <span>Transactions</span>

@@ -69,7 +69,6 @@ class OrderController extends Controller
     // Determine order status based on API response
     $orderStatus = 'pending';
     $apiError = null;
-    $apiResponse = $this->sendToHubnet($hubnetNetwork, $apiData);
 
 // Determine order status based on API response
 // We removed the balance increment (refund) here
@@ -96,7 +95,7 @@ if ($apiResponse && ($apiResponse['status'] ?? false) && ($apiResponse['code'] ?
             'price' => $total,
             'volume' => $request->volume,
             'recipient_number' => $request->recipient_number,
-            'status' => 'pending',
+            'status' => 'processing', // Set to 'processing' immediately; can be updated to 'completed' or 'failed' based on webhook later
             'transaction_id' => $transactionId,
             'notes' => 'Direct bundle purchase',
         ]);

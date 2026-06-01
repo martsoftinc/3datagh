@@ -59,7 +59,7 @@
     <!-- Statistics Cards -->
     <div wire:snapshot="{&quot;data&quot;:{&quot;todaysData&quot;:0,&quot;totalPaidToday&quot;:0,&quot;todaysOrders&quot;:0,&quot;balances&quot;:&quot;50889.530000001&quot;,&quot;wallet_balance&quot;:0,&quot;orderStats&quot;:[{&quot;total_orders&quot;:0,&quot;pending_count&quot;:0,&quot;pending_amount&quot;:0,&quot;pending_capacity&quot;:0,&quot;processing_count&quot;:0,&quot;processing_amount&quot;:0,&quot;processing_capacity&quot;:0,&quot;completed_count&quot;:0,&quot;completed_amount&quot;:0,&quot;completed_capacity&quot;:0,&quot;canceled_count&quot;:0,&quot;canceled_amount&quot;:0,&quot;canceled_capacity&quot;:0,&quot;total_paid&quot;:0,&quot;total_capacity&quot;:0},{&quot;s&quot;:&quot;std&quot;}]},&quot;memo&quot;:{&quot;id&quot;:&quot;X28iJEFlnwIZ82RTG4tX&quot;,&quot;name&quot;:&quot;dashboard.include.order-statistics&quot;,&quot;path&quot;:&quot;dashboard&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;children&quot;:[],&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;en&quot;},&quot;checksum&quot;:&quot;349d6074f6a231ba875405e367e4ba8c2e7ae257e693dc6d277c2e9861f748d0&quot;}" wire:effects="[]" wire:id="X28iJEFlnwIZ82RTG4tX">
         <!-- Stats Overview Cards -->
-        <div class="grid grid-cols-2 gap-3 mb-6 md:grid-cols-2 lg:grid-cols-4">
+        <div class="grid grid-cols-3 gap-3 mb-6 md:grid-cols-3 lg:grid-cols-3">
             <div class="p-6 rounded-xl bg-primary-variant">
                 <div class="flex justify-between items-center">
                     <div>
@@ -86,14 +86,14 @@
             <div class="p-6 rounded-xl bg-primary-variant">
                 <div class="flex justify-between items-center">
                     <div>
-                        <p class="text-xs font-semibold text-white md:text-sm">Amount Today</p>
+                        <p class="text-xs font-semibold text-white md:text-sm">Amount Spent Today</p>
                         <h3 class="mt-1 text-lg font-bold text-white md:text-2xl">GH₵ {{ number_format($todayAmount, 2) }}</h3>
                     </div>
                     <div class="hidden p-3 rounded-lg bg-primary md:block">
                         <i class="text-2xl text-white ri-money-dollar-circle-fill"></i>
                     </div>
                 </div>
-            </div>
+            </div><!--
             <div class="p-6 rounded-xl bg-primary-variant">
                 <div class="flex justify-between items-center">
                     <div>
@@ -104,7 +104,7 @@
                         <i class="text-2xl text-white ri-database-2-fill"></i>
                     </div>
                 </div>
-            </div>
+            </div>-->
         </div>
     </div>
     
@@ -252,13 +252,13 @@
                             x-text="selectedBundle?.size || 'N/A'"></h2>
                     </div>
 
-                    <!-- Delivery Info -->
+                    <!-- Delivery Info 
                     <div class="mb-4">
                         <p class="text-sm font-medium" :class="modalHeaderTextColor">
                             <i class="ri-time-line mr-1"></i>
                             Delivery: <span x-text="selectedBundle?.delivery || '5-30 minutes'"></span>
                         </p>
-                    </div>
+                    </div> -->
 
                     <!-- Price -->
                     <div class="mb-2">
